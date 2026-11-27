@@ -109,9 +109,13 @@ button { font-family: inherit; cursor: pointer; }
 .banner-title { font-size: 48px; font-weight: 700; color: var(--ink); letter-spacing: .02em; }
 .banner-sub { font-size: 18px; font-weight: 400; color: var(--steel); margin-top: 12px; letter-spacing: .14em; }
 
-/* 首页横幅 · 扩展模块入口（数学集成战略） */
-.banner-entry {
+/* 首页横幅 · 扩展模块入口（文学分享 / 数学集成战略 / 函数图像） */
+.banner-entries {
   position: absolute; left: 24px; bottom: 26px; z-index: 3;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 8px;
+}
+.entry-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.banner-entry {
   display: inline-flex; align-items: center; gap: 8px;
   padding: 6px 10px;
   font-family: var(--mono); font-size: 12px; letter-spacing: .04em;
@@ -132,17 +136,44 @@ button { font-family: inherit; cursor: pointer; }
 .banner-entry:hover .entry-arrow { transform: translateX(3px); }
 .banner-entry:focus-visible { outline: 2px solid var(--qing); outline-offset: 2px; }
 @media (min-width: 1200px) {
-  .banner-entry { left: calc((100% - 1200px) / 2 + 24px); }
+  .banner-entries { left: calc((100% - 1200px) / 2 + 24px); }
 }
 @media (max-width: 767px) {
-  .banner-entry { bottom: 22px; padding: 5px 8px; font-size: 11px; }
+  .banner-entries { bottom: 22px; gap: 6px; }
+  .entry-row { gap: 6px; }
+  .banner-entry { padding: 5px 8px; font-size: 11px; }
   .banner-entry .entry-dim { display: none; }
 }
 
-/* 首页横幅入口堆叠：文学分享置于数学集成战略正上方 */
-.banner-entry.entry-lit { bottom: 66px; }
-@media (max-width: 767px) {
-  .banner-entry.entry-lit { bottom: 58px; }
+/* 函数图像页（assets/vendor/function-grapher.js） */
+.grapher-frame { padding: 18px; border: 1px solid var(--concrete); background: var(--pear); }
+.grapher-hint {
+  margin-top: 16px; font-family: var(--mono); font-size: 12px;
+  color: var(--muted); line-height: 1.95;
+}
+.grapher-hint b { color: var(--ink); font-weight: 500; }
+@media (max-width: 767px) { .grapher-frame { padding: 10px; } }
+
+/* 函数图像组件主题对齐：组件用 Shadow DOM，宿主上的这些自定义属性透传进内部；
+   !important 用于压过组件 :host 内的默认值（其特异性为伪类，普通选择器可能不够） */
+#graphMain {
+  --graph-font: var(--font) !important;
+  --graph-mono: var(--mono) !important;
+  --graph-surface: #f0ede8 !important;   /* 梨花白面板 */
+  --graph-panel: #e8e8e2 !important;     /* 奶油纸白 */
+  --graph-canvas: #f5f5f0 !important;    /* 画布底色 */
+  --graph-border: #d4d4ce !important;    /* 混凝土灰 */
+  --graph-grid: #e0ded7 !important;
+  --graph-axis: #4a6a7a !important;      /* 钢蓝 */
+  --graph-text: #101110 !important;      /* 墨黑 */
+  --graph-muted: #6a6a64 !important;
+  --graph-accent: #14d0d0 !important;    /* 武陵青 */
+  --graph-accent-soft: #d8f5f5 !important;
+  --graph-error: #c43a2b !important;     /* 标语红 */
+  --graph-error-soft: #f6e2df !important;
+  --graph-success: #4a6a7a !important;
+  --graph-original: #8a8a84 !important;
+  --graph-focus: #14d0d0 !important;
 }
 
 /* 文学分享页 · 折叠阅读 */

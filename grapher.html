@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>函数图像 · 宏山科学院-铁一分部</title>
+  <meta name="description" content="函数图像：输入表达式、拖动参数，实时查看函数曲线与变换。宏山科学院-铁一分部。">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="grapher">
+
+  <div id="headerSlot"></div>
+
+  <main id="pageMain">
+
+    <section class="page-hero">
+      <div data-contour></div>
+      <div class="container">
+        <p class="page-tag">EXTRA / GRAPHER</p>
+        <h1 class="page-title">函数图像</h1>
+        <p class="page-sub">拖动参数，看见函数的变化</p>
+      </div>
+      <div class="tianshi tianshi-sm" aria-hidden="true">
+        <div class="tianshi-cap"></div>
+        <div class="tianshi-pillar"></div>
+        <div class="tianshi-base"></div>
+      </div>
+    </section>
+
+    <section class="page-body">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title"><span class="idx">//</span>绘图器 <span class="idx" style="color:#4a6a7a">GRAPHER</span></h2>
+          <p class="section-sub">y = f(x)</p>
+        </div>
+
+        <div class="grapher-frame">
+          <script src="assets/vendor/function-grapher.js"></script>
+          <function-grapher
+            id="graphMain"
+            expression="a*sin(b*x + c)"
+            width="100%"
+            height="430"
+            x-min="-10" x-max="10"
+            y-min="-6" y-max="6"
+            parameters='[{"name":"a","min":-4,"max":4,"step":0.1,"value":2},{"name":"b","min":0.2,"max":4,"step":0.1,"value":1},{"name":"c","min":-3.14,"max":3.14,"step":0.01,"value":0}]'>
+          </function-grapher>
+        </div>
+
+        <p class="grapher-hint">
+          <b>表达式</b>　支持 sin / cos / tan / sqrt / abs / ln / log / ^ 等写法，输入后即时重绘。<br>
+          <b>参数</b>　拖动 a、b、c 滑块，曲线随之变化；「函数变换」面板可做平移、伸缩与矩阵变换。<br>
+          <b>视图</b>　工具栏提供缩放与重置。
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="footerSlot"></div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
